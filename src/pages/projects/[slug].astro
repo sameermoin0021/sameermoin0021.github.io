@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects, type Project } from '../../data/projects';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+}
+const { p, next } = Astro.props as { p: Project; next: Project };
+const link = p.slug === 'toolsfusion'
+  ? (site.toolsfusionUrl ? { href: site.toolsfusionUrl, label: 'Open ToolsFusion' } : undefined)
+  : p.link;
+---
+<Base title={`${p.name}, by Sameer Moin`} description={p.summary}>
+  <article class="wrap project">
+    <a class="back" href="/#work">Back to the home page</a>
+    <h1><i style={`background:var(--${p.branch})`} aria-hidden="true"></i>{p.name}</h1>
+    <p class="lead">{p.summary}</p>
+    <dl class="facts">
+      <dt>When</dt><dd>{p.when}</dd>
+      <dt>My part</dt><dd>{p.role}</dd>
+      <dt>Built with</dt><dd>{p.stack}</dd>
+      {link && <><dt>Live</dt><dd><a href={link.href} rel="noopener">{link.label}</a></dd></>}
+    </dl>
+    {p.note && <p class="note">{p.note}</p>}
+    {p.sections.map((s) => (
+      <section>
+        <h2>{s.heading}</h2>
+        {s.paragraphs?.map((t) => <p>{t}</p>)}
+        {s.list && <ul>{s.list.map((t) => <li>{t}</li>)}</ul>}
+      </section>
+    ))}
+    <nav class="next" aria-label="More projects">
+      <a href={`/projects/${next.slug}/`}>Next project: {next.name}</a>
+      <a href={`mailto:${site.email}`}>Email me about it</a>
+    </nav>
+  </article>
+</Base>

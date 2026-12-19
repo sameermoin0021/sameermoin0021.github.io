@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { ENTRIES, toMonth, monthName } from '../data/log';
+import { projects } from '../data/projects';
+
+const rows = ENTRIES.map((e) => ({ ...e, m: toMonth(e.date) }));
+const tools = ['Stripe fees', 'PayPal fees', 'AI token cost', 'Freelance rate', 'Profit margin', 'Invoice PDF', 'QR codes', 'Barcodes', 'JSON to Excel', 'Image compressor', 'Base64', 'Markdown to HTML', 'Passwords', 'OG meta tags'];
+const others = projects.filter((p) => p.slug !== 'toolsfusion');
+---
+<Base>
+  <section class="hero">
+    <div class="net-wrap" aria-hidden="true"><canvas id="net"></canvas></div>
+    <div class="wrap split">
+      <div class="intro">
+        <h1>Backend developer in Karachi.</h1>
+        <p>I'm Sameer. I build Laravel and Django apps: registration, payments, scheduling, and the data behind them. Here's everything I've worked on, newest first.</p>
+        <p class="travel"><span id="travel" aria-live="polite">Right now I'm <b>a junior Laravel developer at Quanum Tech Solutions</b>.</span><small>Move along the log and this follows you back in time.</small></p>
+        <div class="actions">
+          <a class="btn solid" href={`mailto:${site.email}`}>Email me</a>
+          <a class="btn" href={site.cv}>Download my CV</a>
+        </div>
+      </div>
+
+      <div class="log-panel">
+        <div class="log-head"><span>Newest first</span><span>Since March 2024</span></div>
+        <div class="vlog" id="log">
+          <svg aria-hidden="true"></svg>
+          <div class="vscrub" aria-hidden="true"></div>
+          <ol aria-label="My work, newest first">
+            {rows.map((r) => (
+              <li data-m={r.m} data-b={r.b}>
+                <span class="when">{monthName(r.m)}</span>
+                <span class="entry-title">{r.title}</span>{r.tag && <span class="pill">{r.tag}</span>}
+                <p>{r.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="work" aria-labelledby="tf-title">
+      <div class="feature">
+        <div>
+          {site.toolsfusionUrl
+            ? <a class="live" href={site.toolsfusionUrl} rel="noopener">Open ToolsFusion</a>
+            : <span class="live soon">Back online soon</span>}
+          <h2 id="tf-title">ToolsFusion</h2>
+          <p>A site I built on my own in August 2026 with 18 free tools for freelancers and small businesses.</p>
+          <p>Every tool is a single PHP class that describes its own form, validation and SEO text. Adding a new tool doesn't touch routes or controllers.</p>
+          <p class="meta">Laravel 13, PHP 8.3, Alpine.js, Tailwind CSS. 115 commits. <a href="/projects/toolsfusion/">How it's built</a></p>
+        </div>
+        <div class="tools" aria-label="Some of the tools">
+          {tools.map((t) => <span>{t}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="other-title">
+      <h2 id="other-title">Other things I've worked on</h2>
+      <ul class="rows">
+        {others.map((p) => (
+          <li>
+            <i style={`background:var(--${p.branch})`}></i>
+            <h3><a href={`/projects/${p.slug}/`}>{p.name}</a></h3>
+            <p>{p.summary}</p>
+            <span class="stack">{p.stack.split(', ').slice(0, 3).join(', ')}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Hiring for a backend role?</h2>
+      <p>I'm open to remote, hybrid and on-site work. Email is the quickest way to reach me.</p>
+      <div class="actions">
+        <a class="btn solid" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="btn" href={site.linkedin}>LinkedIn</a>
+        <a class="btn" href={site.github}>GitHub</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { network } from '../scripts/network';
+  import { gitLog } from '../scripts/log';
+  network(document.getElementById('net') as HTMLCanvasElement);
+  gitLog(document.getElementById('log')!, document.getElementById('travel'));
+</script>

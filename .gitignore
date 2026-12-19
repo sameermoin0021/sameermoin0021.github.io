@@ -1,0 +1,17 @@
+# Private inputs, working notes and drafts: never in the public site repo.
+# (The ATS CV has the phone number. Paths start with / so public/cv/ is still published.)
+/research/
+/content/
+/cv/
+/linkedin/
+/mockups/
+/Profile.pdf
+/Sameer_Resume.pdf
+*.JPG
+*.jpg.original
+.claude/
+
+# Build and dependencies
+node_modules/
+dist/
+.astro/

@@ -1,0 +1,19 @@
+---
+import ThemeSwitch from './ThemeSwitch.astro';
+import { site } from '../data/site';
+const home = Astro.url.pathname === '/';
+const to = (hash: string) => (home ? hash : `/${hash}`);
+---
+<div class="wrap">
+  <header class="bar">
+    <a class="name" href="/">{site.name}</a>
+    <div class="right">
+      <nav aria-label="Main">
+        <a href={to('#work')}>Work</a>
+        <a href={site.cv}>CV</a>
+        <a href={to('#contact')}>Contact</a>
+      </nav>
+      <ThemeSwitch />
+    </div>
+  </header>
+</div>
