@@ -6,7 +6,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/sameermoin21',
   github: 'https://github.com/sameermoin0021',
   cv: '/cv/CV_Sameer_Moin_web.pdf',
-  // ToolsFusion's live address. Leave empty while it's offline; the site then says it's coming back
-  // instead of showing a broken link. Set it once the static version is live.
-  toolsfusionUrl: '',
+  // ToolsFusion's live address. Set to '' if it ever goes offline: the site then says it's coming back
+  // instead of showing a broken link.
+  toolsfusionUrl: 'https://thetoolsfusion.com',
 };

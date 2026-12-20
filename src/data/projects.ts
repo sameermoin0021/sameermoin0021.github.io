@@ -19,28 +19,30 @@ export const projects: Project[] = [
     slug: 'toolsfusion',
     name: 'ToolsFusion',
     branch: 'tf',
-    summary: '18 free tools for freelancers and small businesses, built on my own.',
-    stack: 'Laravel 13, PHP 8.3, Alpine.js, Tailwind CSS, PhpSpreadsheet',
-    when: 'August 2026',
+    summary: 'Free tools for freelancers and small businesses, built on my own. Everything runs in the browser.',
+    stack: 'Laravel 13 (as the build step), Alpine.js, Tailwind CSS, Vitest, Playwright, Cloudflare Workers',
+    when: 'August 2026, rebuilt as a static site in December 2026',
     role: 'Everything: idea, code, design and hosting. 115 commits.',
     sections: [
       {
         heading: 'What it is',
         paragraphs: [
           'A site with free tools people kept searching for: Stripe and PayPal fee calculators, an AI token cost counter, a freelance rate calculator, an invoice PDF maker, QR code and barcode generators, JSON to Excel and CSV converters, an image compressor and more.',
-          'I took the Laravel version offline because it wasn\'t getting enough traffic to justify the monthly hosting bill. It is coming back as a free static site.',
+          'The first version ran on a Laravel server. It wasn\'t getting enough traffic to justify the monthly hosting bill, so I took it offline and rebuilt it as a static site. Now every tool runs in the browser and hosting costs nothing.',
         ],
       },
       {
         heading: 'How it is built',
         paragraphs: [
-          'Every tool is one PHP class that implements a small interface and is listed in a registry. The class describes its own form fields, validation rules, SEO text and structured data.',
-          'The page, the form and the validation are all generated from that description, so adding a tool means writing one class. No new routes, controllers or views.',
+          'Every tool is one PHP class that implements a small interface and is listed in a registry. The class describes its own form fields, SEO text and structured data, and the page and form are generated from that, so adding a tool needs no new routes, controllers or views.',
+          'For the static version, each tool\'s math moved into a small JavaScript handler with a pure calculate() function. Laravel now only runs at build time: one artisan command renders every page to plain HTML, along with the sitemap, robots.txt, a 404 page and the security headers. Cloudflare Workers serves those files for free.',
         ],
         list: [
           'Calculators, converters and generators grouped into three hubs',
-          'File conversions for JSON, CSV and XLSX with PhpSpreadsheet',
+          'JSON, CSV and Excel conversion in the browser with Papa Parse and SheetJS, so files never get uploaded',
           'Schema-driven SEO text and JSON-LD for every tool page',
+          'Vitest tests for every handler, PHPUnit tests for the pages, sitemap and export, and Playwright tests against the built site',
+          'GitHub Actions runs all the tests on every push and deploys main to Cloudflare',
         ],
       },
     ],
