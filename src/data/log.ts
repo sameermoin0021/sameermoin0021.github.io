@@ -34,13 +34,14 @@ export const PERIODS = [
 
 /* newest first */
 export const ENTRIES: Entry[] = [
-  { date: '2026-12-15', b: 'lv', tag: 'HEAD', title: 'Match records and officials', text: 'Match records for Umbrella Motion: squads, sets, substitutions, timeouts and league and tournament fixtures, plus an officials module. Coaches can now run more than one team.' },
+  { date: '2026-12-20', b: 'tf', tag: 'HEAD', title: 'ToolsFusion is back', text: 'Rebuilt ToolsFusion as a static site. Every tool runs in the browser, every page is tested, and hosting costs nothing.' },
+  { date: '2026-12-15', b: 'lv', title: 'Match records and officials', text: 'Match records for Umbrella Motion: squads, sets, substitutions, timeouts and league and tournament fixtures, plus an officials module. Coaches can now run more than one team.' },
   { date: '2026-12-09', b: 'lv', title: 'Community on Motion Resell', text: 'Groups, a board and posts with photos and video. Videos upload in resumable parts and are compressed with ffmpeg on their own queue. Also age rules at sign-up, one account for buying and selling, and account deletion.' },
   { date: '2026-11-24', b: 'lv', title: 'Motion Recruit', text: 'A recruitment portal with multi-club memberships, outside athletes and coaches, and video uploads compressed on the server. Plus a Ctrl+K search for every role.' },
   { date: '2026-10-27', b: 'lv', title: 'Motion Resell checkout', text: 'OTP verification, order emails and a tax setting for sellers on Motion Resell.' },
   { date: '2026-10-08', b: 'lv', title: 'Events and the communication hub', text: 'Event listings with categories and priority, then the first phases of a communication hub for clubs.' },
   { date: '2026-09-11', b: 'lv', title: 'Evaluations and the court builder', text: 'Evaluation templates with import, and offers sent to guardians from the court builder.' },
-  { date: '2026-08-15', b: 'tf', title: 'Built ToolsFusion', text: 'Built ToolsFusion on my own: 18 free tools, each one a single PHP class.' },
+  { date: '2026-08-15', b: 'tf', title: 'Built ToolsFusion', text: 'Built ToolsFusion on my own: a site of free tools for freelancers, each one a single PHP class.' },
   { date: '2026-07-10', b: 'lv', title: 'Consent forms', text: 'Consent forms for kiosk and online registration, with signed copies to download.' },
   { date: '2026-06-07', b: 'lv', tag: 'promoted', title: 'Promoted to junior', text: 'Promoted to junior developer. Playoff scheduling shipped the same month.' },
   { date: '2026-05-08', b: 'lv', title: 'Tournaments and leagues', text: 'Started on Umbrella Motion with tournament and league management.' },
@@ -59,5 +60,7 @@ export const ROUTES: Record<Branch, [string, number, Branch][]> = {
   py: [['M', 0, 'py'], ['L', 20, 'py']],
   dj: [['M', 20, 'py'], ['C', 21.5, 'dj'], ['L', 23, 'dj']],
   lv: [['M', 23, 'dj'], ['C', 24, 'lv'], ['L', head, 'lv']],
-  tf: [['M', 28.7, 'lv'], ['C', 29.2, 'tf'], ['L', 29.7, 'tf'], ['C', 30.1, 'lv']],
+  tf: [['M', 28.7, 'lv'], ['C', 29.2, 'tf'], ['L', 29.7, 'tf'], ['C', 30.1, 'lv'],
+    // the static rebuild branches off again from the newest Umbrella entry
+    ['M', toMonth('2026-12-15'), 'lv'], ['C', head, 'tf']],
 };

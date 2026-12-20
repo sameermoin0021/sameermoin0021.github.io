@@ -13,8 +13,8 @@ const others = projects.filter((p) => p.slug !== 'toolsfusion');
     <div class="net-wrap" aria-hidden="true"><canvas id="net"></canvas></div>
     <div class="wrap split">
       <div class="intro">
-        <h1>Backend developer in Karachi.</h1>
-        <p>I'm Sameer. I build Laravel and Django apps: registration, payments, scheduling, and the data behind them. Here's everything I've worked on, newest first.</p>
+        <h1>Laravel and Django apps, from the sign-up form to the payout.</h1>
+        <p>I'm Sameer, a backend developer in Karachi. I build the registration, payments, scheduling and data behind web apps. Here's everything I've worked on, newest first.</p>
         <p class="travel"><span id="travel" aria-live="polite">Right now I'm <b>a junior Laravel developer at Quanum Tech Solutions</b>.</span><small>Move along the log and this follows you back in time.</small></p>
         <div class="actions">
           <a class="btn solid" href={`mailto:${site.email}`}>Email me</a>
@@ -49,9 +49,9 @@ const others = projects.filter((p) => p.slug !== 'toolsfusion');
             ? <a class="live" href={site.toolsfusionUrl} rel="noopener">Open ToolsFusion</a>
             : <span class="live soon">Back online soon</span>}
           <h2 id="tf-title">ToolsFusion</h2>
-          <p>A site I built on my own in August 2026 with 18 free tools for freelancers and small businesses.</p>
-          <p>Every tool is a single PHP class that describes its own form, validation and SEO text. Adding a new tool doesn't touch routes or controllers.</p>
-          <p class="meta">Laravel 13, PHP 8.3, Alpine.js, Tailwind CSS. 115 commits. <a href="/projects/toolsfusion/">How it's built</a></p>
+          <p>A site of free tools for freelancers and small businesses. I built it on my own in August 2026 and rebuilt it as a static site in December, so every tool now runs in the browser.</p>
+          <p>Every tool is a single PHP class that describes its own form and SEO text. Adding a new tool doesn't touch routes or controllers.</p>
+          <p class="meta">Laravel 13, Alpine.js, Tailwind CSS, Cloudflare Workers. <a href="/projects/toolsfusion/">How it's built</a></p>
         </div>
         <div class="tools" aria-label="Some of the tools">
           {tools.map((t) => <span>{t}</span>)}

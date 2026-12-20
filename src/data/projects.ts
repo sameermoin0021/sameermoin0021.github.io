@@ -22,7 +22,7 @@ export const projects: Project[] = [
     summary: 'Free tools for freelancers and small businesses, built on my own. Everything runs in the browser.',
     stack: 'Laravel 13 (as the build step), Alpine.js, Tailwind CSS, Vitest, Playwright, Cloudflare Workers',
     when: 'August 2026, rebuilt as a static site in December 2026',
-    role: 'Everything: idea, code, design and hosting. 115 commits.',
+    role: 'Everything: idea, code, design and hosting. Every commit is mine.',
     sections: [
       {
         heading: 'What it is',

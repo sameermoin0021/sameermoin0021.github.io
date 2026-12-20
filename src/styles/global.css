@@ -68,7 +68,7 @@ body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
 .hero { position: relative; padding: 30px 0 100px; }
 .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
 .intro { position: sticky; top: 28px; padding-top: 18px; }
-.intro h1 { margin: 0 0 22px; font-size: clamp(2.8rem, 6vw, 5.4rem); line-height: .93; font-weight: 800; letter-spacing: -.025em; font-variation-settings: "opsz" 96, "wdth" 80; }
+.intro h1 { margin: 0 0 22px; font-size: clamp(2.6rem, 4.4vw, 4.1rem); line-height: .93; font-weight: 800; letter-spacing: -.025em; font-variation-settings: "opsz" 96, "wdth" 80; }
 .intro > p { margin: 0 0 22px; color: var(--ink-2); max-width: 27em; }
 .travel { margin: 0 0 26px; padding: 16px 18px; border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--surface) 80%, transparent); border-radius: 0 14px 14px 0; font-size: 1.12rem; line-height: 1.45; min-height: 5.2em; }
 .travel b { font-weight: 700; }
@@ -81,12 +81,13 @@ body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
 .vlog svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .vlog .br { fill: none; stroke-width: 4; stroke-linecap: round; }
 .vlog .br.py { stroke: var(--py); } .vlog .br.dj { stroke: var(--dj); } .vlog .br.lv { stroke: var(--lv); } .vlog .br.tf { stroke: var(--tf); }
-.vlog .dot { stroke: var(--surface); stroke-width: 3; transition: r .2s; }
+.vlog .dot { stroke: var(--surface); stroke-width: 3; transition: r .2s, opacity .9s; }
+.vlog .dot.pre { opacity: 0; }
 .vlog .dot.py { fill: var(--py); } .vlog .dot.dj { fill: var(--dj); } .vlog .dot.lv { fill: var(--lv); } .vlog .dot.tf { fill: var(--tf); }
 .vlog .dot.on { r: 10; }
 .vlog ol { list-style: none; margin: 0; padding: 0 0 0 var(--log-indent, 108px); }
-.vlog li { padding: 13px 0 15px; transition: opacity .35s; }
-.vlog li.pre { opacity: 0; }
+.vlog li { padding: 13px 0 15px; transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1); }
+.vlog li.pre { opacity: 0; transform: translateY(10px); }
 .vlog .when { display: block; font-family: var(--mono); font-size: .74rem; color: var(--ink-2); }
 .vlog .entry-title { font-size: 1.08rem; font-weight: 700; transition: color .2s; }
 .vlog li.on .entry-title { color: var(--accent); }
